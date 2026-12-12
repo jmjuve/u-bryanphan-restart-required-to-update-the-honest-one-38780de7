@@ -16,12 +16,13 @@ def main() -> None:
     assert "\n" not in LINE and "\r" not in LINE, "must be a single line"
     assert LINE.strip(), "must not be only whitespace"
     assert 1 <= len(LINE) <= MAX_CHARS, f"{len(LINE)} chars exceeds gate {MAX_CHARS}"
-    os.makedirs("out", exist_ok=True)
-    with open("out/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+    os.chmod("/output/entry.txt", 0o644)
     try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        os.makedirs("out", exist_ok=True)
+        with open("out/entry.txt", "w", encoding="utf-8") as f:
             f.write(LINE)
     except OSError:
         pass
